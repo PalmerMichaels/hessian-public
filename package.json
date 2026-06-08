@@ -1,0 +1,20 @@
+{
+  "name": "hessian-public",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "typecheck": "tsc --noEmit",
+    "test:compile": "rm -rf .test-output && tsc -p tsconfig.test.json",
+    "test": "npm run test:compile && node --test .test-output/tests/operations.test.js .test-output/tests/content.test.js",
+    "validate": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3"
+  }
+}
